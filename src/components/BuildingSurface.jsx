@@ -5,7 +5,6 @@
 
 import { useMemo, useState } from 'react';
 import * as THREE from 'three';
-import { useSpring, animated } from '@react-spring/three';
 import { createGeometryFromVertices } from '../utils/geometryBuilder';
 import { getMaterialProps } from '../utils/colorMapping';
 
@@ -20,23 +19,16 @@ export function BuildingSurface({ surface, isSelected, isInSelectedSpace, isDimm
   // Determine surface state
   const surfaceState = useMemo(() => {
     if (isSelected) return 'selected';
+    if (isInSelectedSpace) return 'space-selected'; // Deep blue for space selection
     if (hovered && !isDimmed) return 'hover';
     if (isDimmed) return 'dimmed';
     return 'normal';
-  }, [isSelected, hovered, isDimmed]);
+  }, [isSelected, isInSelectedSpace, hovered, isDimmed]);
 
   // Get material properties based on state
   const materialProps = useMemo(() => {
     return getMaterialProps(surface.surfaceType, surfaceState);
   }, [surface.surfaceType, surfaceState]);
-
-  // Animated spring for smooth transitions
-  const spring = useSpring({
-    scale: isSelected ? 1.02 : hovered ? 1.01 : 1,
-    opacity: materialProps.opacity,
-    emissiveIntensity: materialProps.emissiveIntensity,
-    config: { mass: 1, tension: 280, friction: 60 }
-  });
 
   // Event handlers
   const handleClick = (e) => {
@@ -58,21 +50,16 @@ export function BuildingSurface({ surface, isSelected, isInSelectedSpace, isDimm
   };
 
   return (
-    <animated.mesh
+    <mesh
       geometry={geometry}
       onClick={handleClick}
       onPointerOver={handlePointerOver}
       onPointerOut={handlePointerOut}
-      scale={spring.scale}
-      castShadow
-      receiveShadow
     >
-      <animated.meshStandardMaterial
+      <meshStandardMaterial
         {...materialProps}
-        opacity={spring.opacity}
-        emissiveIntensity={spring.emissiveIntensity}
         side={THREE.DoubleSide}
       />
-    </animated.mesh>
+    </mesh>
   );
 }

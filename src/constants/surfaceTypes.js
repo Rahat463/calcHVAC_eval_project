@@ -13,13 +13,13 @@ export const SURFACE_TYPES = {
 };
 
 export const SURFACE_COLORS = {
-  ExteriorWall: '#4A90E2',    // Modern blue for walls
-  SlabOnGrade: '#2C3E50',     // Deep slate for floor
-  Roof: '#E74C3C',            // Vibrant red-orange for roof
-  Shade: '#9B59B6',           // Purple for shades
-  InteriorWall: '#3498DB',    // Bright blue for interior walls
-  Ceiling: '#ECF0F1',         // Clean light gray for ceiling
-  Floor: '#34495E'            // Dark blue-gray for floor
+  ExteriorWall: '#7B9FAB',    // Muted blue-gray for walls
+  SlabOnGrade: '#5A6B74',     // Dark gray for floor
+  Roof: '#D8955C',            // Muted orange for roof
+  Shade: '#A8C4D8',           // Light blue for shades
+  InteriorWall: '#8FA8B5',    // Soft blue-gray for interior walls
+  Ceiling: '#E8E8E8',         // Light gray for ceiling
+  Floor: '#6B7B85'            // Medium gray for floor
 };
 
 export const SURFACE_OPACITY = {

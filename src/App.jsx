@@ -6,6 +6,7 @@
 import { BuildingProvider } from './context/BuildingContext';
 import { Scene3D } from './components/Scene3D';
 import { Controls } from './components/Controls';
+import { ColorLegend } from './components/ColorLegend';
 import './styles.css';
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
           <Controls />
           <div className="scene-container">
             <Scene3D />
+            <ColorLegend />
           </div>
         </div>
       </div>

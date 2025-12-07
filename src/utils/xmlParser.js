@@ -15,16 +15,24 @@ export function parseCartesianPoint(pointElement) {
     return null;
   }
 
-  const x = parseFloat(coordinates[0].textContent);
-  const y = parseFloat(coordinates[1].textContent);
-  const z = parseFloat(coordinates[2].textContent);
+  // XML uses X, Y, Z where Z is vertical (up)
+  // Three.js uses X, Y, Z where Y is vertical (up)
+  // So we swap Y and Z from the XML to match Three.js coordinate system
+  const xmlX = parseFloat(coordinates[0].textContent);
+  const xmlY = parseFloat(coordinates[1].textContent);
+  const xmlZ = parseFloat(coordinates[2].textContent);
 
-  if (isNaN(x) || isNaN(y) || isNaN(z)) {
+  if (isNaN(xmlX) || isNaN(xmlY) || isNaN(xmlZ)) {
     console.warn('Invalid coordinate values');
     return null;
   }
 
-  return { x, y, z };
+  // Map: XML(X,Y,Z) -> Three.js(X,Y,Z) where XML-Z becomes Three.js-Y
+  return {
+    x: xmlX,
+    y: xmlZ,  // XML's Z (vertical) becomes Three.js Y (vertical)
+    z: xmlY   // XML's Y (depth) becomes Three.js Z (depth)
+  };
 }
 
 /**
