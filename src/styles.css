@@ -1,0 +1,251 @@
+/**
+ * Global Styles
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* App Container */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+/* Header */
+.app-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 1.5rem 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.app-header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.25rem;
+  color: #ffffff;
+}
+
+.app-header p {
+  font-size: 0.9rem;
+  color: #e0e0e0;
+  opacity: 0.9;
+}
+
+/* Main Content */
+.app-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Controls Panel */
+.controls-panel {
+  width: 320px;
+  background: #1e1e1e;
+  padding: 1.5rem;
+  overflow-y: auto;
+  border-right: 1px solid #333;
+}
+
+.controls-panel h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  color: #667eea;
+}
+
+.controls-panel h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: #888;
+}
+
+.controls-panel h4 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  color: #999;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filter-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #bbb;
+}
+
+.filter-select {
+  padding: 0.75rem;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-select:hover {
+  border-color: #667eea;
+  background: #333;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+}
+
+.clear-button {
+  padding: 0.75rem;
+  background: #444;
+  border: 1px solid #555;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clear-button:hover {
+  background: #555;
+  border-color: #667eea;
+}
+
+/* Info Panel */
+.info-panel {
+  background: #252525;
+  padding: 1.25rem;
+  border-radius: 6px;
+  margin-bottom: 2rem;
+  border: 1px solid #333;
+}
+
+.info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  background: #2a2a2a;
+  border-radius: 4px;
+}
+
+.info-label {
+  font-size: 0.85rem;
+  color: #999;
+  font-weight: 500;
+}
+
+.info-value {
+  font-size: 0.85rem;
+  color: #fff;
+  font-weight: 400;
+}
+
+/* Instructions */
+.instructions {
+  background: #252525;
+  padding: 1.25rem;
+  border-radius: 6px;
+  border: 1px solid #333;
+}
+
+.instructions ul {
+  list-style: none;
+  margin-top: 0.75rem;
+}
+
+.instructions li {
+  font-size: 0.85rem;
+  color: #bbb;
+  padding: 0.5rem 0;
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.instructions li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: #667eea;
+}
+
+/* Scene Container */
+.scene-container {
+  flex: 1;
+  position: relative;
+  background: #1a1a1a;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-content {
+    flex-direction: column;
+  }
+
+  .controls-panel {
+    width: 100%;
+    max-height: 40vh;
+    border-right: none;
+    border-bottom: 1px solid #333;
+  }
+
+  .scene-container {
+    height: 60vh;
+  }
+}
+
+/* Scrollbar Styling */
+.controls-panel::-webkit-scrollbar {
+  width: 8px;
+}
+
+.controls-panel::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+.controls-panel::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+}
+
+.controls-panel::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
